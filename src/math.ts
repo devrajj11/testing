@@ -14,6 +14,10 @@ export function getValue(){
   return null;
 }
 
+export function getUndefinedValue(){
+  return undefined;
+}
+
 export class Calculator{
   private result = 0;
 
@@ -44,4 +48,37 @@ export class Calculator{
   getResult(){
     return this.result;
   }
+}
+
+export function getNumbers(){
+  return [1,2,3,4,5];
+};
+
+export function getMessage(){
+  return "Welcome to Vitest";
+};
+
+export function getSubjects(){
+  return ["Math", "Science", "English", "History"];
+};
+
+export function getStudent(){
+  return {
+    id: 1,
+    name: "Rahul",
+    age: 22,
+    city: "Delhi",
+    course: "Computer Science",
+  };
+};
+
+export function getEmployee(){
+  return {
+    id: 10,
+    name: "Alice",
+    address: {
+      city: "London",
+      country: "UK",
+    },
+  };
 }
