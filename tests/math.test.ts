@@ -7,6 +7,7 @@ import {
   beforeAll,
   afterAll,
 } from "vitest";
+
 import {
   addition,
   subtraction,
@@ -19,6 +20,49 @@ import {
   getSubjects,
   getStudent,
   getEmployee,
+  getScore,
+  getAge,
+  getItemsCount,
+  getSalary,
+  getDownloads,
+  getPassingMarks,
+  getMinimumAge,
+  getWalletBalance,
+  getAttendancePercentage,
+  getRequiredExperience,
+  getTemperature,
+  getFailedTests,
+  getPrice,
+  getFileSize,
+  getPendingTasks,
+  getBatteryPercentage,
+  getMaximumRetries,
+  getDiscountPercentage,
+  getCartItems,
+  getWarningsCount,
+  getTotalPrice,
+  getCircleValue,
+  getDiscountedPrice,
+  getTaxAmount,
+  getAverageRating,
+  getEmail,
+  getUsername,
+  getWelcomeMessage,
+  getWebsite,
+  getPassword,
+  getCompanyEmail,
+  getDocumentName,
+  getImageName,
+  getSecureWebsite,
+  getAdminName,
+  getProductCode,
+  getCity,
+  getEmployeeId,
+  getOrderNumber,
+  getOtp,
+  getDepartment,
+  getUsernameRegex,
+  getInvoiceNumber,
 } from "../src/math";
 
 // describe("add()", () => {
@@ -326,4 +370,220 @@ describe("Nested Properties", () => {
         const employee = getEmployee();
         expect(employee).toHaveProperty("name", "Alice");
     });
+});
+
+describe("toBeGreaterThan()", () => {
+  it("checks if score is greater than 50", () => {
+    expect(getScore()).toBeGreaterThan(50);
+  });
+
+  it("checks if age is greater than 18", () => {
+    expect(getAge()).toBeGreaterThan(18);
+  });
+
+  it("checks if item count is greater than 5", () => {
+    expect(getItemsCount()).toBeGreaterThan(5);
+  });
+
+  it("test that checks the salary is greater than 30000", () => {
+    expect(getSalary()).toBeGreaterThan(30000);
+  });
+
+  it("test that checks the downloads are greater than 1000", () => {
+    expect(getDownloads()).toBeGreaterThan(1000);
+  });
+});
+
+describe("toBeGreaterThanOrEqual()", () => {
+  it("checks that passing marks are at least 40", () => {
+    expect(getPassingMarks()).toBeGreaterThanOrEqual(40);
+  });
+
+  it("checks that minimum age is at least 18", () => {
+    expect(getMinimumAge()).toBeGreaterThanOrEqual(18);
+  });
+
+  it("checks that wallet balance is at least 1000", () => {
+    expect(getWalletBalance()).toBeGreaterThanOrEqual(1000);
+  });
+
+  it("test that the attendance percentage is at least 75", () => {
+    expect(getAttendancePercentage()).toBeGreaterThanOrEqual(75);
+  });
+
+  it("test that the required experience is at least 2 years", () => {
+    expect(getRequiredExperience()).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("toBeLessThan()", () => {
+  it("returns a temperature below 40", () => {
+    expect(getTemperature()).toBeLessThan(40);
+  });
+
+  it("returns a price below 1000", () => {
+    expect(getPrice()).toBeLessThan(1000);
+  });
+
+  it("returns failed tests less than 5", () => {
+    expect(getFailedTests()).toBeLessThan(5);
+  });
+
+  it("Verify the file size is less than 10 MB", () => {
+    expect(getFileSize()).toBeLessThan(10);
+  });
+
+  it("Verify the pending tasks are less than 5", () => {
+    expect(getPendingTasks()).toBeLessThan(5);
+  });
+});
+
+describe("toBeLessThanOrEqual()", () => {
+  it("returns a battery percentage of at most 20", () => {
+    expect(getBatteryPercentage()).toBeLessThanOrEqual(20);
+  });
+
+  it("returns maximum retries of at most 3", () => {
+    expect(getMaximumRetries()).toBeLessThanOrEqual(3);
+  });
+
+  it("returns a discount percentage of at most 15", () => {
+    expect(getDiscountPercentage()).toBeLessThanOrEqual(15);
+  });
+
+  it("Cart items should be at most 10", () => {
+    expect(getCartItems()).toBeLessThanOrEqual(10);
+  });
+
+  it("Warning count should be at most 5", () => {
+    expect(getWarningsCount()).toBeLessThanOrEqual(5);
+  });
+});
+
+describe("toBeCloseTo()", () => {
+  it("returns a total price close to 0.3", () => {
+    expect(getTotalPrice()).toBeCloseTo(0.3);
+  });
+
+  it("returns pi close to 3.14", () => {
+    expect(getCircleValue()).toBeCloseTo(3.14);
+  });
+
+  it("returns a discounted price close to 100", () => {
+    expect(getDiscountedPrice()).toBeCloseTo(100);
+  });
+
+  it("Verify the tax amount is close to 20 (use 2 decimal places)", () => {
+    expect(getTaxAmount()).toBeCloseTo(20);
+  });
+
+  it("Verify the average rating is close to 4.5 (use 2 decimal places)", () => {
+    expect(getAverageRating()).toBeCloseTo(4.5);
+  });
+});
+
+describe("toMatch()", () => {
+  it("contains example.com in the email", () => {
+    expect(getEmail()).toMatch("example.com");
+  });
+
+  it("contains rahul in the username", () => {
+    expect(getUsername()).toMatch("rahul");
+  });
+
+  it("contains Vitest in the welcome message", () => {
+    expect(getWelcomeMessage()).toMatch("Vitest");
+  });
+
+  it("Check that the website contains google", () => {
+    expect(getWebsite()).toMatch("google");
+  });
+
+  it("Check that the password contains Admin", () => {
+    expect(getPassword()).toMatch("Admin");
+  });
+
+  it("Check that the password contains at least one digit /\d/", () => {
+    expect(getPassword()).toMatch(/\d/);
+  });
+
+  it("Check that the website starts with https", () => {
+    expect(getWebsite()).toMatch(/^https/);
+  });
+});
+
+describe("Regex - Ends with ($)", () => {
+  it("checks that email ends with .com", () => {
+    expect(getCompanyEmail()).toMatch(/\.com/);
+  });
+
+  it("checks that document ends with .pdf", () => {
+    expect(getDocumentName()).toMatch(/\.pdf$/);
+  });
+
+  it("Check that the image name ends with .png", () => {
+    expect(getImageName()).toMatch(/\.png$/);
+  });
+
+  it("Check that the secure website starts with https", () => {
+    expect(getSecureWebsite()).toMatch(/^https/);
+  });
+
+  it("Check that the secure website ends with .com", () => {
+    expect(getSecureWebsite()).toMatch(/\.com$/);
+  });
+
+  // it("test that checks the website starts with http", () => {
+  //   expect(getSecureWebsite()).toMatch(/^http/);
+  // });
+});
+
+describe("Regex - [A-Z]", () => {
+  it("admin name contains an uppercase letter", () => {
+    expect(getAdminName()).toMatch(/[A-Z]/);
+  });
+
+  it("product code starts with an uppercase letter", () => {
+    expect(getProductCode()).toMatch(/[A-Z]/);
+  });
+
+  it("city contains lowercase letters", () => {
+    expect(getCity()).toMatch(/[a-z]/);
+  });
+
+  it("employee id starts with lowercase letters", () => {
+    expect(getEmployeeId()).toMatch(/^[a-z]/);
+  });
+});
+
+describe("Regex - [0-9]", () => {
+  it("order number contains digits", () => {
+    expect(getOrderNumber()).toMatch(/[0-9]/);
+  });
+
+  it("OTP contains only digits", () => {
+    expect(getOtp()).toMatch(/[0-9]/);
+  });
+});
+
+describe("Regex Exercise", () => {
+  it("tests that the department contains an uppercase letter", () => {
+    expect(getDepartment()).toMatch(/[A-Z]/);
+  });
+
+  it("tests that the username contains a lowercase letter", () => {
+    expect(getUsernameRegex()).toMatch(/[a-z]/);
+  });
+
+  it("tests that the invoice number contains a digit", () => {
+    expect(getInvoiceNumber()).toMatch(/[0-9]/);
+  });
+
+  it("tests that the invoice number starts with an uppercase letter", () => {
+    expect(getInvoiceNumber()).toMatch(/^[A-Z]/);
+  });
+
+  it("tests that the username starts with a lowercase letter", () => {
+    expect(getUsernameRegex()).toMatch(/^[a-z]/);
+  });
 });
