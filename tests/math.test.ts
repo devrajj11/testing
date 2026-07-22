@@ -6,6 +6,8 @@ import {
   afterEach,
   beforeAll,
   afterAll,
+  test,
+  vi,
 } from "vitest";
 
 import {
@@ -63,6 +65,8 @@ import {
   getDepartment,
   getUsernameRegex,
   getInvoiceNumber,
+  processOrder,
+  calculateAndNotify,
 } from "../src/math";
 
 // describe("add()", () => {
@@ -585,5 +589,42 @@ describe("Regex Exercise", () => {
 
   it("tests that the username starts with a lowercase letter", () => {
     expect(getUsernameRegex()).toMatch(/^[a-z]/);
+  });
+});
+
+describe("test.each()", () => {
+  test.each([
+    [1,2,3],
+    [5,5,10],
+    [7,7,14],
+    [5,3,8],
+    [2,3,5]
+  ])("addition(%i, %i) returns %i", (a,b,expected) => {
+    expect(addition(a,b)).toBe(expected);    
+  });
+});
+
+describe("test.each()", () => {
+  test.each([
+    [2,2,4],
+    [4,2,8],
+    [1,1,1],
+    [2,5,10],
+    [3,5,15]
+  ])("multiplication(%i, %i) returns %i", (a,b,expected) => {
+    expect(multiplication(a,b)).toBe(expected);
+  });
+});
+
+describe("vi.fn()", () => {
+  it("calls the callback once when processing an order", () => {
+    // Arrange
+    const mockCallback = vi.fn();
+
+    // Act
+    processOrder(101, mockCallback);
+
+    // Assert
+    expect(mockCallback).toHaveBeenCalledTimes(1);
   });
 });

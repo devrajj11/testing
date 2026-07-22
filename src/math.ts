@@ -254,3 +254,18 @@ export function getUsernameRegex() {
 export function getInvoiceNumber() {
   return "INV-2026";
 }
+
+export function processOrder(
+  orderId: number,
+  calllback: (message: string) => void 
+){
+  calllback(`Order ${orderId} processed`);
+}
+
+export function calculateAndNotify(
+  a: number,
+  b: number,
+  callback: (result: number) => void
+) {
+  callback(a+b);
+}
